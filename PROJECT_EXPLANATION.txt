@@ -1,0 +1,378 @@
+
+================================================================
+         HELLO GTX - PROJECT EXPLANATION
+         (Simple & Clear Overview)
+================================================================
+
+----------------------------------------------------------------
+WHAT IS THIS PROJECT?
+----------------------------------------------------------------
+
+HelloGTX is a Travel Agency Management System (CRM).
+It helps a travel agency manage their customers, travel packages,
+hotel bookings, flight bookings, sales leads, and employee tasks —
+all from one web-based dashboard.
+
+Think of it as a back-office tool that travel agents use every day
+to handle enquiries, create packages, track customers, and manage
+sales pipelines.
+
+----------------------------------------------------------------
+WHO ARE THE USERS?
+----------------------------------------------------------------
+
+The system has 4 types of users (roles):
+
+  1. SUPER ADMIN  - Full control over everything
+  2. ADMIN        - Manages staff and packages
+  3. EMPLOYEE     - Travel agent who handles leads/bookings
+  4. CUSTOMER     - End customer who can view packages & profile
+
+Each role sees different pages and has different permissions.
+
+----------------------------------------------------------------
+TECHNOLOGY USED (Tech Stack)
+----------------------------------------------------------------
+
+FRONTEND (What the user sees in the browser):
+  - React 19          : Framework for building the UI
+  - Vite              : Fast development server and build tool
+  - Tailwind CSS      : For styling (making it look good)
+  - Ant Design (antd) : Ready-made UI components (tables, forms)
+  - Material UI (MUI) : More UI components (date pickers, etc.)
+  - Redux Toolkit     : Manages app-wide state (login, user data)
+  - React Router      : Handles page navigation
+  - Axios             : Makes HTTP API calls to the backend
+  - React Hook Form   : Handles forms and validation
+  - React Toastify    : Shows success/error notification popups
+  - Lucide React      : Icons used across the UI
+
+BACKEND (The server that handles logic and database):
+  - Node.js           : JavaScript runtime for the server
+  - Express.js        : Web server framework
+  - MongoDB           : Database (NoSQL, stores all data)
+  - Mongoose          : Connects Node.js to MongoDB
+  - JSON Web Tokens   : For secure user authentication (login)
+  - bcrypt            : For hashing/encrypting passwords
+  - Multer            : For uploading files/images
+  - Cloudinary        : Cloud storage for uploaded images
+  - Nodemailer        : For sending emails
+  - Node-cron         : For scheduling automated tasks (reminders)
+  - Cookie-parser     : Reads browser cookies (for auth tokens)
+  - CORS              : Allows frontend to talk to backend
+  - PayPal REST SDK   : For payment processing
+  - dotenv            : Loads secret keys from .env file
+
+----------------------------------------------------------------
+PROJECT FOLDER STRUCTURE
+----------------------------------------------------------------
+
+e:\intern\HelloGTX\
+  |
+  |-- frontend\          --> Everything the user sees (React app)
+  |-- server\            --> Backend logic & APIs (Node.js app)
+  |-- Others\            --> Experimental/utility scripts
+  |-- start.bat          --> Script to start both servers at once
+  |-- .gitignore         --> Files to exclude from Git
+
+================================================================
+BACKEND EXPLAINED  (server\ folder)
+================================================================
+
+server\
+  |-- server.js          --> MAIN FILE: Starts the server, connects
+  |                          to MongoDB, and registers all routes
+  |
+  |-- .env               --> Secret keys (DB password, API keys, etc.)
+  |
+  |-- Models\            --> Database table definitions (schemas)
+  |     |-- Auth\
+  |     |     |-- user.model.js          --> Stores user accounts
+  |     |
+  |     |-- BookingsAndPackage\
+  |     |     |-- package.model.js       --> Travel packages
+  |     |     |-- booking.model.js       --> Customer bookings
+  |     |     |-- hotelPackage.model.js  --> Hotel-only packages
+  |     |     |-- flightPackage.model.js --> Flight-only packages
+  |     |     |-- customPackage.model.js --> Custom built packages
+  |     |     |-- visaPackage.model.js   --> Visa packages
+  |     |
+  |     |-- Leads\
+  |     |     |-- lead.model.js                 --> Customer enquiries/leads
+  |     |     |-- followUpInteraction.model.js  --> Follow-up history
+  |     |     |-- employeePerformance.model.js  --> Employee stats
+  |     |
+  |     |-- Payments\    --> Payment records
+  |     |-- Query\       --> Customer queries
+  |
+  |-- Routers\           --> Defines which URL does what
+  |     |-- Auth\        --> /api/auth/...       (login, register)
+  |     |-- Admin\       --> /api/admin/...      (user management)
+  |     |-- Package\     --> /api/packages/...   (travel packages)
+  |     |-- Hotel\       --> /api/hotel-packages/...
+  |     |-- Flight\      --> /api/flight-packages/...
+  |     |-- Lead\        --> /api/employee/... and /api/followup/...
+  |     |-- Profile\     --> /api/customer/profile/...
+  |     |-- Service\     --> /api/service/...
+  |
+  |-- Controllers\       --> Business logic for each route
+  |     (handles what happens when an API is called)
+  |
+  |-- Services\          --> Reusable background services
+  |     |-- EmployeeRemainder.service.js  --> Sends reminder emails to employees
+  |     |-- IteneryQuery.service.js       --> Builds itinerary details from queries
+  |
+  |-- Validators\        --> Input validation rules (e.g. email must be valid)
+
+HOW THE SERVER STARTS:
+  server.js connects to MongoDB using MONGO_URI from .env,
+  then starts Express on PORT 5000 (default),
+  and allows requests from http://localhost:5173 (the frontend).
+
+================================================================
+FRONTEND EXPLAINED  (frontend\ folder)
+================================================================
+
+frontend\
+  |-- index.html         --> Entry HTML file (the shell)
+  |-- vite.config.js     --> Build tool configuration
+  |-- tailwind.config.js --> Custom styling tokens
+  |
+  |-- src\
+        |-- main.jsx     --> Starts the React app, wraps with Redux store
+        |-- App.jsx      --> Defines ALL routes/pages in the app
+        |-- index.css    --> Global styles
+        |-- App.css      --> App-level styles
+        |
+        |-- pages\               --> All the different pages/screens
+        |     |-- Home.jsx                    --> Landing/home page
+        |     |-- auth\
+        |     |     |-- AuthLogin.jsx         --> Login page
+        |     |     |-- AuthRegister.jsx      --> Registration page
+        |     |     |-- (forgot password etc.)
+        |     |
+        |     |-- admin\
+        |     |     |-- UserManagement.jsx    --> Admin manages users
+        |     |
+        |     |-- hotels\
+        |     |     |-- HotelsPage.jsx        --> Browse hotel packages
+        |     |     |-- HotelDetailPage.jsx   --> View hotel details
+        |     |     |-- HotelPackageList.jsx  --> Employee: list all hotel packages
+        |     |     |-- HotelPackageForm.jsx  --> Employee: create hotel package
+        |     |     |-- HotelPackageDetail.jsx--> Employee: view hotel package
+        |     |
+        |     |-- flights\
+        |     |     |-- FlightsPage.jsx        --> Browse flights
+        |     |     |-- FlightPackageList.jsx  --> Employee: list flights
+        |     |     |-- FlightPackageForm.jsx  --> Employee: create flight package
+        |     |     |-- FlightPackageDetail.jsx--> Employee: view flight package
+        |     |
+        |     |-- pakages\  (Travel Packages)
+        |     |     |-- PackagesPage.jsx         --> Browse all packages
+        |     |     |-- PackageDetailsPage.jsx   --> View one package in detail
+        |     |     |-- CustomizePackageForm.jsx --> Customer creates custom package
+        |     |
+        |     |-- lead\   (Sales Lead Management)
+        |     |     |-- Lead.jsx               --> List of all leads
+        |     |     |-- LeadCreation.jsx       --> Create a new lead
+        |     |     |-- LeadDashBoard\
+        |     |     |     |-- LeadDashboard.jsx --> Dashboard for employee's leads
+        |     |     |-- Query\
+        |     |           |-- NewQuery.jsx      --> Add a query to a lead
+        |     |           |-- EditQuery.jsx     --> Edit an existing query
+        |     |
+        |     |-- profile\
+        |     |     |-- ProfilePage.jsx         --> Customer views their profile
+        |     |
+        |     |-- ItineraryForm\
+        |           |-- ItineraryForm.jsx       --> Build a travel itinerary
+        |
+        |-- components\          --> Reusable UI parts (used in many pages)
+        |     |-- Header.jsx     --> Top navigation bar
+        |     |-- Footer.jsx     --> Bottom footer
+        |     |-- DestinationsPage.jsx --> Destinations listing component
+        |     |-- (and more...)
+        |
+        |-- Store\               --> Redux state management
+        |     |-- store.js       --> Combines all reducers
+        |     |-- AuthSlice\     --> Login/logout state
+        |     |-- Lead\          --> Lead data state
+        |     |-- Package\       --> Package data state
+        |     |-- CustomerProfile\ --> Customer profile state
+        |     |-- Admin\         --> Admin data state
+        |     |-- Shop\          --> Shopping/booking state
+        |
+        |-- Common\              --> Shared utility components
+              |-- CheckAuth.jsx  --> Redirects unauthenticated users
+              |-- NotFound.jsx   --> 404 page
+
+================================================================
+KEY FEATURES OF THE SYSTEM
+================================================================
+
+1. USER AUTHENTICATION
+   - Register, login, and logout
+   - Password stored securely using bcrypt hashing
+   - JWT tokens stored in cookies for sessions
+   - Role-based access (customer, employee, admin, super_admin)
+
+2. TRAVEL PACKAGES
+   - Create and manage full travel packages (flights + hotels + visa)
+   - Packages include: pricing, inclusions, cancellation policy
+   - Categories: family, honeymoon, adventure, luxury, budget
+   - Auto-calculate total price from components
+
+3. HOTEL PACKAGES
+   - Separate hotel-only packages
+   - Details: hotel name, star rating, location, room type, amenities
+
+4. FLIGHT PACKAGES
+   - Separate flight-only packages
+   - Details: airline, flight number, departure/arrival, cabin class, baggage
+
+5. LEAD MANAGEMENT (CRM Core Feature)
+   - Track customer enquiries (leads)
+   - Leads have status: new → contacted → proposal sent → follow up → negotiation → converted / lost
+   - Priority levels: low, medium, high, VIP
+   - Lead score (0-100) and conversion probability
+   - Source tracking: website, WhatsApp, phone call, walk-in, referral, social media
+   - Assign leads to specific employees
+   - Notes, documents (passport/visa), and tags per lead
+   - Next follow-up scheduling with reminders
+
+6. FOLLOW-UP MANAGEMENT
+   - Record every interaction with a customer
+   - Track what was discussed and next actions
+
+7. ITINERARY BUILDER
+   - Employees can build detailed day-by-day travel plans
+   - Linked to customer queries
+
+8. CUSTOMER QUERIES
+   - Track specific travel requirements from a customer
+   - Includes: destinations, travel dates, traveler count, budget, accommodation type
+
+9. EMPLOYEE MANAGEMENT
+   - Admin can create and manage employee accounts
+   - Track employee performance
+
+10. CUSTOMER PROFILES
+    - Customers can view and update their own profile
+
+11. AUTOMATED SERVICES
+    - Employee reminder emails (via node-cron scheduler)
+    - Nodemailer for sending emails
+
+12. IMAGE UPLOADS
+    - Cloudinary integration for uploading and storing package images
+
+================================================================
+API ROUTES (Backend Endpoints)
+================================================================
+
+  /api/auth/             --> Login, Register, Logout
+  /api/customer/profile/ --> View & update customer profile
+  /api/packages/         --> Create, read travel packages
+  /api/hotel-packages/   --> Create, read hotel packages
+  /api/flight-packages/  --> Create, read flight packages
+  /api/admin/            --> User management by admin
+  /api/employee/         --> Lead management by employees
+  /api/followup/         --> Follow-up interaction records
+  /api/service/          --> General service endpoints
+
+================================================================
+THE "Others" FOLDER
+================================================================
+
+This folder contains standalone experimental scripts:
+
+  - Itenery.js      : Standalone itinerary generation script
+  - Payment.js      : PayPal payment integration test/experiment
+  - whatsapp.js     : WhatsApp messaging integration experiment
+  - MQ.txt          : Notes / message queue design notes
+  - .env            : API keys for these experimental scripts
+  - views\          : HTML templates for experimental pages
+  - flight_hotel_package\ : Early prototype of package feature
+
+These are NOT part of the main running application. They appear
+to be experiments or earlier prototypes of features now built
+into the main system.
+
+================================================================
+HOW TO RUN THE PROJECT
+================================================================
+
+The project uses two separate servers:
+
+  BACKEND SERVER:
+    Folder   : e:\intern\HelloGTX\server
+    Command  : node server.js
+    Runs on  : http://localhost:5000
+
+  FRONTEND SERVER:
+    Folder   : e:\intern\HelloGTX\frontend
+    Command  : npm run dev
+    Runs on  : http://localhost:5173
+
+  (Both are currently running as shown by the terminal output)
+
+  OR you can use the provided script:
+    start.bat --> Starts both servers at once
+
+================================================================
+DATA FLOW (How everything connects)
+================================================================
+
+  Browser (User)
+      |
+      | (clicks a button / loads a page)
+      v
+  React Frontend (localhost:5173)
+      |
+      | (sends HTTP request via Axios)
+      v
+  Express Backend (localhost:5000)
+      |
+      | (validates, processes business logic)
+      v
+  MongoDB Database
+      |
+      | (returns stored data)
+      v
+  Express Backend
+      |
+      | (sends JSON response)
+      v
+  React Frontend
+      |
+      | (updates the screen via Redux state)
+      v
+  Browser (User sees updated information)
+
+================================================================
+SUMMARY
+================================================================
+
+HelloGTX is a professional travel agency CRM web application.
+
+  - It lets EMPLOYEES manage sales leads, create travel packages
+    (flights, hotels, visas), build itineraries, and follow up
+    with customers.
+
+  - It lets CUSTOMERS browse packages, customize their own trip,
+    and manage their profile.
+
+  - ADMINS can manage all users and have visibility across
+    the entire system.
+
+  - The backend is a REST API built with Node.js + Express,
+    storing data in MongoDB.
+
+  - The frontend is a modern React application with Tailwind CSS
+    and Ant Design for a professional look.
+
+  - Author/Developer: Nidharsan
+
+================================================================
+END OF EXPLANATION
+================================================================
